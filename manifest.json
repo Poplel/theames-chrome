@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Theames for Teams",
+  "version": "1.0.0",
+  "description": "Themes and mods for Microsoft Teams on the web, using the same .theame files as the Theames app.",
+  "minimum_chrome_version": "138",
+  "homepage_url": "https://theames.poplel.xyz/",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Theames",
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "userScripts",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://teams.microsoft.com/*",
+    "https://teams.cloud.microsoft/*",
+    "https://teams.live.com/*",
+    "https://media.pophosting.xyz/*",
+    "https://hashes.pophosting.xyz/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://teams.live.com/*"
+      ],
+      "js": [
+        "relay.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://teams.live.com/*"
+      ],
+      "js": [
+        "shim.js",
+        "bootstrap.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pages/popup.html",
+        "pages/popup.css",
+        "pages/popup.js",
+        "lib/*.js",
+        "icons/*.png"
+      ],
+      "matches": [
+        "https://teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*",
+        "https://teams.live.com/*"
+      ]
+    }
+  ]
+}

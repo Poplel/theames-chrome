@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Theames</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+</head>
+<body>
+    <header>
+        <img src="../icons/48.png" alt="">
+        <div class="title"><strong>Theames</strong> <span id="version" class="muted"></span></div>
+        <nav>
+            <button data-tab="themes" class="on">Themes</button>
+            <button data-tab="add">Add</button>
+            <button data-tab="settings">Settings</button>
+        </nav>
+        <button id="close" class="close" aria-label="Close" hidden>✕</button>
+    </header>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <section id="tab-themes">
+        <div id="updates" class="card updates" hidden></div>
+        <div id="themes"></div>
+    </section>
+
+    <section id="tab-add" hidden>
+        <div class="row">
+            <button id="browse" class="primary">Browse the marketplace</button>
+            <button id="import">Import .theame files…</button>
+        </div>
+        <p id="add-msg" class="msg"></p>
+        <div id="market"></div>
+    </section>
+
+    <section id="tab-settings" hidden>
+        <div class="card">
+            <h3>Mods</h3>
+            <p id="us-status"></p>
+            <button id="open-details" hidden>Open the extension's details</button>
+        </div>
+        <div class="card">
+            <h3>Updates</h3>
+            <label class="check"><input type="checkbox" id="auto-check"> Check for updates automatically</label>
+            <div class="row"><span id="update-status" class="muted small grow"></span><button id="check-now">Check now</button></div>
+        </div>
+        <div class="card">
+            <h3>Something not themed?</h3>
+            <div class="row"><button id="diagnose" title="Sizes, colours and element names of the Teams tab. No messages, names or other text.">Copy layout report</button><span id="diag-msg" class="muted small"></span></div>
+        </div>
+        <div class="card">
+            <h3>Remove</h3>
+            <div class="row"><button id="uninstall" class="danger">Remove Theames…</button></div>
+        </div>
+    </section>
+</body>
+</html>

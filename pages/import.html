@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Import themes — Theames</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="import.js"></script>
+</head>
+<body style="width:auto">
+    <section>
+        <div id="drop" class="card" style="text-align:center;padding:28px 12px">
+            <p>Drop .theame files here</p>
+            <label class="row" style="justify-content:center"><button id="pick" class="primary">Choose files…</button></label>
+            <input id="file" type="file" accept=".theame" multiple hidden>
+        </div>
+        <p id="msg" class="msg"></p>
+    </section>
+</body>
+</html>
