@@ -10,7 +10,7 @@
 
 import { openTheame, substitute, variableValues, mimeFor, base64, sha256Hex } from "./lib/theame.js";
 import * as store from "./lib/store.js";
-import { planUpdates, MARKET } from "./lib/market.js";
+import { planUpdates, getMarket } from "./lib/market.js";
 
 const TEAMS = [/^https:\/\/teams\.microsoft\.com\//, /^https:\/\/teams\.cloud\.microsoft\//, /^https:\/\/teams\.live\.com\//];
 const isTeams = (url) => TEAMS.some((r) => r.test(url || ""));
@@ -132,7 +132,7 @@ async function check() {
     const { steps, skipped } = await planUpdates(await store.allThemes(), cfg.themeUpdatesOff);
     skipped.forEach((s) => console.log("[theames]", s.file + ":", s.reason, "- not offered"));
     // keep what was checked (by hash), so what's installed is exactly what was offered
-    const offers = steps.map((s) => ({ id: s.file, name: s.manifest.name, from: s.from, to: s.manifest.version, replaces: s.replaces, sha256: s.sha256, url: new URL(encodeURIComponent(s.file), MARKET).href }));
+    const offers = steps.map((s) => ({ id: s.file, name: s.manifest.name, from: s.from, to: s.manifest.version, replaces: s.replaces, sha256: s.sha256, path: encodeURIComponent(s.marketFile) }));
     await setSession({ offers });
     await badge();
     await setStatus({ checking: false, lastCheck: Math.floor(Date.now() / 1000), message: offers.length ? `${offers.length} update${offers.length > 1 ? "s" : ""} available` : "Everything is up to date" });
@@ -151,8 +151,7 @@ async function install(which) {
   try {
     const cfg = await store.config();
     for (const o of take) {
-      const r = await fetch(o.url, { cache: "no-store", credentials: "omit" });
-      const bytes = new Uint8Array(await r.arrayBuffer());
+      const bytes = (await getMarket(o.path, "bytes")).body;
       if ((await sha256Hex(bytes)) !== o.sha256) throw new Error(`${o.id} changed since it was checked; not installing it`);
       await store.putTheme({ file: o.id, bytes: bytes.buffer, sha256: o.sha256, trusted: o.sha256, source: "marketplace", addedAt: Date.now() });
       for (const old of o.replaces) { await store.deleteTheme(old); migrate(cfg, old, o.id); }

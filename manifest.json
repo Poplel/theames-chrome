@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Theames for Teams",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Themes and mods for Microsoft Teams on the web, using the same .theame files as the Theames app.",
   "minimum_chrome_version": "138",
   "homepage_url": "https://theames.poplel.xyz/",
